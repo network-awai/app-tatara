@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-tatara-v1",
+  "ontologyApiName": "networkAwaiAppTatara",
+  "ontologySha256": "043e2ace7b2b33350235e97168ca4cd12762815e7d223cb6054402d7847663f7",
+  "ontologyMetadataSha256": "5d9d9450b82118b407e9bcf3a88c20068520f116c60b18eeea679d281464cefe",
+  "sdkTreeSha256": "e487e3f89ef819a3f91e667f0c195a883fb0adb3990fa25b3ffde05bcffb1a04",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "7f120abb71184017d1ca035e95c93947a6f188d006f53d6f03ea8df1429fcb3f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "75c2bb694e25867ad809a4085f969e31871ba1686d819824b2c038553d171600"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "429051a2c998536deb641b5e0e6b0a41d02607706b7cc2bc2418bf5bfd8857a0"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchRunRequest.ts",
+      "sha256": "babd0860e38ab952919001c9e274fce3d97329a401eec5ce1ebb473acdf6c5be"
+    },
+    {
+      "path": "sdk/ontology/actions/registerProvider.ts",
+      "sha256": "0008d522b965801dd1e9ece4e771c482919b8a337e72e9b289b30cdb70315b1f"
+    },
+    {
+      "path": "sdk/ontology/actions/renewLease.ts",
+      "sha256": "1666d7ec4a6d6b562d8540eb571a4fe9964997dc389665a9ea1d4587d8584e4b"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeRunnerLease.ts",
+      "sha256": "33e75d9bb0467c7272c0880ab250caeca3903fefd6b25c036eece4c6a0da86d5"
+    },
+    {
+      "path": "sdk/ontology/actions/submitVerdict.ts",
+      "sha256": "cff6b8b4743530339e6947ea1a210d2c740bd57d911cd451c99fbc0c8f38ebf8"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "321da66cf03c038373f06452ae705421bdec27cb5d5da32eabf66859e2986a77"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6773f55e9f4877010e48d402ee9e26ea29f5ab7a5bceb488232fc14ce69cb27a"
+    },
+    {
+      "path": "sdk/ontology/objects/Coordinator.ts",
+      "sha256": "99d1d57fe6770d0c31c565f910c0c9270babfd767fa7ff9d96543e0cdc0cf19a"
+    },
+    {
+      "path": "sdk/ontology/objects/Lease.ts",
+      "sha256": "ab2c1b175cbd41e1fccf1538e97aca1020b19372dc3c042df8c7e40230f2415c"
+    },
+    {
+      "path": "sdk/ontology/objects/Provider.ts",
+      "sha256": "35c6cb5caea656fafc126e4be5ca3d81beb0fc0d66ddac88d15cc7883b6b2ff6"
+    },
+    {
+      "path": "sdk/ontology/objects/RunRequest.ts",
+      "sha256": "a197bfa003c43a297959cbf80f219a6c268a3717af365ac41c7decad6d149de3"
+    },
+    {
+      "path": "sdk/ontology/objects/Runner.ts",
+      "sha256": "5412bbf6bea078342429a8e1cbfbdcf55153701d4f98250266acb035fcab942e"
+    },
+    {
+      "path": "sdk/ontology/objects/Verdict.ts",
+      "sha256": "c461f4d35ac7995ff0c329b191406c544167a4f7651d0067774e1d7c35e986c7"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
