@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology network.awai.tataradistributedci.ontology
+(ontology network.awai.distributedcitatara.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "network-awai/app-tatara")
-  (:iri-base "https://itonami.cloud/ns/tatara-distributed-ci#")
+  (:iri-base "https://itonami.cloud/ns/distributed-ci-tatara#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :tatara-distributed-ci/RunRequest
+  (class :distributed-ci-tatara/RunRequest
     (:extends [:kotoba/Resource])
-    (:implements [:tatara-distributed-ci/DomainGovernedArtifact])
-    (:primary-key :tatara-distributed-ci/runRequestId)
-    (:required [:tatara-distributed-ci/runRequestId :tatara-distributed-ci/pipelineEdnPath :tatara-distributed-ci/canonicalHash :tatara-distributed-ci/requestedAt :tatara-distributed-ci/runnerCount :tatara-distributed-ci/quorumThreshold :tatara-distributed-ci/coordinatorId])
-    (:invariant "quorumThreshold must be greater than or equal to 1 and less than or equal to runnerCount; no verdict is counted twice.")
-    (:meaning "Governs the minimum number of agreeing signed verdicts required to finalize a run request outcome."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :distributed-ci-tatara/entityId)
+    (:required [:distributed-ci-tatara/entityId :distributed-ci-tatara/pipelineId :distributed-ci-tatara/commitSha :distributed-ci-tatara/requestedAt])
+    (:invariant "A quorum is reached only when at least ceil(N/2)+1 verdicts from distinct runners are collected and all signatures verify.")
+    (:meaning "Governs the minimum number of independent verdicts required to determine a pipeline outcome."))
 
-  (class :tatara-distributed-ci/Verdict
+  (class :distributed-ci-tatara/Runner
     (:extends [:kotoba/Resource])
-    (:implements [:tatara-distributed-ci/DomainGovernedArtifact])
-    (:primary-key :tatara-distributed-ci/verdictId)
-    (:required [:tatara-distributed-ci/verdictId :tatara-distributed-ci/runRequestId :tatara-distributed-ci/runnerDid :tatara-distributed-ci/outcome :tatara-distributed-ci/signedAt :tatara-distributed-ci/signatureValid :tatara-distributed-ci/runnerId])
-    (:invariant "Every state mutation must supply the current casVersion; a mismatch causes the mutation to be rejected.")
-    (:meaning "Enforces compare-and-swap semantics on coordinator state transitions to prevent lost updates."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :distributed-ci-tatara/entityId)
+    (:required [:distributed-ci-tatara/entityId :distributed-ci-tatara/runnerDid :distributed-ci-tatara/platform :distributed-ci-tatara/lastHeartbeat :distributed-ci-tatara/isOnline :distributed-ci-tatara/capacityScore])
+    (:invariant "A lease cannot be renewed after expiry, and a revoked lease must remain in revoked state permanently.")
+    (:meaning "Enforces the state machine of lease transitions: issued, renewed, expired, or revoked."))
 
-  (class :tatara-distributed-ci/Runner
+  (class :distributed-ci-tatara/Lease
     (:extends [:kotoba/Resource])
-    (:implements [:tatara-distributed-ci/DomainGovernedArtifact])
-    (:primary-key :tatara-distributed-ci/runnerId)
-    (:required [:tatara-distributed-ci/runnerId :tatara-distributed-ci/runnerDid :tatara-distributed-ci/runnerType :tatara-distributed-ci/lastHeartbeat :tatara-distributed-ci/isOnline :tatara-distributed-ci/leaseExpiry :tatara-distributed-ci/providerId :tatara-distributed-ci/leaseId])
-    (:invariant "No message is acknowledged as delivered until it is persisted in the outbox with at-least-once semantics.")
-    (:meaning "Ensures that dispatched messages are durably recorded before acknowledgment and retried until delivered."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :distributed-ci-tatara/entityId)
+    (:required [:distributed-ci-tatara/entityId :distributed-ci-tatara/issuedAt :distributed-ci-tatara/expiresAt :distributed-ci-tatara/renewedCount :distributed-ci-tatara/isActive])
+    (:invariant "Execution mode transitions from VALIDATE_ONLY to VALIDATE_AND_EXECUTE only when the validationDigest matches the pipeline definition digest.")
+    (:meaning "Ensures that VALIDATE_ONLY requests never produce execution artifacts and that VALIDATE_AND_EXECUTE requires a matching validation digest."))
 
-  (class :tatara-distributed-ci/Coordinator
+  (class :distributed-ci-tatara/Verdict
     (:extends [:kotoba/Resource])
-    (:implements [:tatara-distributed-ci/DomainGovernedArtifact])
-    (:primary-key :tatara-distributed-ci/coordinatorId)
-    (:required [:tatara-distributed-ci/coordinatorId :tatara-distributed-ci/endpointUrl :tatara-distributed-ci/casVersion :tatara-distributed-ci/outboxDepth :tatara-distributed-ci/startedAt :tatara-distributed-ci/isHealthy])
-    (:invariant "No external operation executes without a fresh, single-use approval token scoped to that specific operation.")
-    (:meaning "Restricts external service operations to only those explicitly authorized by a per-operation approval token."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :distributed-ci-tatara/entityId)
+    (:required [:distributed-ci-tatara/entityId :distributed-ci-tatara/submittedAt :distributed-ci-tatara/outcome :distributed-ci-tatara/signature :distributed-ci-tatara/artifactDigest :distributed-ci-tatara/isQuorumReached])
+    (:invariant "A provider cannot transition to isActive unless its endpointUrl responds to a health probe within 5 seconds.")
+    (:meaning "Validates that a provider endpoint is reachable and returns a valid capability manifest before activation."))
 
-  (class :tatara-distributed-ci/Provider
+  (class :distributed-ci-tatara/Coordinator
     (:extends [:kotoba/Resource])
-    (:implements [:tatara-distributed-ci/DomainGovernedArtifact])
-    (:primary-key :tatara-distributed-ci/providerId)
-    (:required [:tatara-distributed-ci/providerId :tatara-distributed-ci/providerName :tatara-distributed-ci/providerVersion :tatara-distributed-ci/isActive :tatara-distributed-ci/registeredAt])
-    (:invariant "A verdict is only accepted if the signature validates against the runner's registered DID and the canonical hash matches.")
-    (:meaning "Guarantees that every verdict is cryptographically signed by the runner's DID and verifiable by any party."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :distributed-ci-tatara/entityId)
+    (:required [:distributed-ci-tatara/entityId :distributed-ci-tatara/startedAt :distributed-ci-tatara/outboxDepth :distributed-ci-tatara/casVersion :distributed-ci-tatara/isHealthy])
+    (:invariant "Any write to the coordinator's outbox or lease table must increment casVersion atomically; stale casVersion causes rejection.")
+    (:meaning "Guarantees that all state mutations through the coordinator use compare-and-set to prevent lost updates."))
 
-  (class :tatara-distributed-ci/Lease
+  (class :distributed-ci-tatara/Provider
     (:extends [:kotoba/Resource])
-    (:implements [:tatara-distributed-ci/DomainGovernedArtifact])
-    (:primary-key :tatara-distributed-ci/leaseId)
-    (:required [:tatara-distributed-ci/leaseId :tatara-distributed-ci/runRequestId :tatara-distributed-ci/runnerId :tatara-distributed-ci/issuedAt :tatara-distributed-ci/expiresAt :tatara-distributed-ci/isRenewable])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :distributed-ci-tatara/entityId)
+    (:required [:distributed-ci-tatara/entityId :distributed-ci-tatara/providerName :distributed-ci-tatara/registeredAt :distributed-ci-tatara/isActive :distributed-ci-tatara/endpointUrl])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A time-bounded lease granting a runner exclusive access to execute a specific run request."))
+    (:meaning "A pluggable source provider (e.g., Murakumo, Awai Device) that supplies pipeline definitions and artifacts to the coordinator."))
 
-  (relation :tatara-distributed-ci/runRequestHasVerdict
-    (:from :tatara-distributed-ci/RunRequest)
-    (:to :tatara-distributed-ci/Verdict)
-    (:foreign-key :tatara-distributed-ci/runRequestId))
+  (relation :distributed-ci-tatara/runRequestAssignedToRunner
+    (:from :distributed-ci-tatara/RunRequest)
+    (:to :distributed-ci-tatara/Runner)
+    (:foreign-key :distributed-ci-tatara/entityId))
 
-  (relation :tatara-distributed-ci/runnerExecutedVerdict
-    (:from :tatara-distributed-ci/Runner)
-    (:to :tatara-distributed-ci/Verdict)
-    (:foreign-key :tatara-distributed-ci/runnerId))
+  (relation :distributed-ci-tatara/runnerHoldsLease
+    (:from :distributed-ci-tatara/Runner)
+    (:to :distributed-ci-tatara/Lease)
+    (:foreign-key :distributed-ci-tatara/entityId))
 
-  (relation :tatara-distributed-ci/coordinatorDispatchesRunRequest
-    (:from :tatara-distributed-ci/Coordinator)
-    (:to :tatara-distributed-ci/RunRequest)
-    (:foreign-key :tatara-distributed-ci/coordinatorId))
+  (relation :distributed-ci-tatara/runnerSubmittedVerdict
+    (:from :distributed-ci-tatara/Runner)
+    (:to :distributed-ci-tatara/Verdict)
+    (:foreign-key :distributed-ci-tatara/entityId))
 
-  (relation :tatara-distributed-ci/providerSuppliesRunner
-    (:from :tatara-distributed-ci/Provider)
-    (:to :tatara-distributed-ci/Runner)
-    (:foreign-key :tatara-distributed-ci/providerId))
+  (relation :distributed-ci-tatara/coordinatorDispatchesRequest
+    (:from :distributed-ci-tatara/Coordinator)
+    (:to :distributed-ci-tatara/RunRequest)
+    (:foreign-key :distributed-ci-tatara/entityId))
 
-  (relation :tatara-distributed-ci/leaseGrantsRunnerAccess
-    (:from :tatara-distributed-ci/Lease)
-    (:to :tatara-distributed-ci/Runner)
-    (:foreign-key :tatara-distributed-ci/leaseId))
+  (relation :distributed-ci-tatara/providerSuppliesToCoordinator
+    (:from :distributed-ci-tatara/Provider)
+    (:to :distributed-ci-tatara/Coordinator)
+    (:foreign-key :distributed-ci-tatara/entityId))
 
-  (action :tatara-distributed-ci/dispatch-run-request
-    (:target :tatara-distributed-ci/RunRequest)
+  (cross-relation :distributed-ci-tatara/distributedCiTataraToRepositoryAnchor
+    (:from :distributed-ci-tatara/RunRequest)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :distributed-ci-tatara/repositoryAnchorId))
+
+  (cross-relation :distributed-ci-tatara/distributedCiTataraToCanonicalParent
+    (:from :distributed-ci-tatara/RunRequest)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :distributed-ci-tatara/canonicalTargetId))
+
+  (action :distributed-ci-tatara/dispatch-run-request
+    (:target :distributed-ci-tatara/RunRequest)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Dispatch a run request to available runners via the coordinator, assigning leases and incrementing CAS version."))
+    (:meaning "Dispatch a new run request to the coordinator for scheduling across available runners."))
 
-  (action :tatara-distributed-ci/submit-verdict
-    (:target :tatara-distributed-ci/Verdict)
+  (action :distributed-ci-tatara/register-provider
+    (:target :distributed-ci-tatara/Provider)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Accept a signed verdict from a runner, validate the signature, and check quorum threshold for finalization."))
+    (:meaning "Register a new source provider with the coordinator, enabling pipeline and artifact ingestion."))
 
-  (action :tatara-distributed-ci/renew-lease
-    (:target :tatara-distributed-ci/Lease)
+  (action :distributed-ci-tatara/renew-lease
+    (:target :distributed-ci-tatara/Lease)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Extend the expiry timestamp of an active lease held by a runner, subject to CAS version check."))
+    (:meaning "Extend the expiration time of an active lease held by a runner."))
 
-  (action :tatara-distributed-ci/register-provider
-    (:target :tatara-distributed-ci/Provider)
+  (action :distributed-ci-tatara/revoke-runner-lease
+    (:target :distributed-ci-tatara/Lease)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new provider (Murakumo or Awai Device) into the coordinator's provider registry."))
+    (:meaning "Immediately revoke an active lease, terminating the runner's execution grant."))
 
-  (action :tatara-distributed-ci/revoke-runner-lease
-    (:target :tatara-distributed-ci/Lease)
+  (action :distributed-ci-tatara/submit-verdict
+    (:target :distributed-ci-tatara/Verdict)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Revoke an active lease from a runner, typically due to heartbeat timeout or manual intervention."))
+    (:meaning "Submit a cryptographically signed verdict from a runner for a completed pipeline execution."))
 
 )

@@ -17,24 +17,32 @@ import type {
 
 export namespace Lease {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'expiresAt'
     | 'governanceStatus'
-    | 'isRenewable'
+    | 'isActive'
     | 'issuedAt'
-    | 'leaseId'
-    | 'runnerId'
-    | 'runRequestId'
+    | 'ontologyVerificationState'
+    | 'renewedCount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly runners: Runner.ObjectSet;
+    readonly holderRunner: $SingleLinkAccessor<Runner>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,6 +55,12 @@ export namespace Lease {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,9 +82,9 @@ export namespace Lease {
     /**
      *   property status: active
      *
-     *   display name: 'IsRenewable'
+     *   display name: 'IsActive'
      */
-    readonly isRenewable: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +94,21 @@ export namespace Lease {
     /**
      *   property status: active
      *
-     *   display name: 'LeaseId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly leaseId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunnerId'
+     *   display name: 'RenewedCount'
      */
-    readonly runnerId: $PropType['string'] | undefined;
+    readonly renewedCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunRequestId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runRequestId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +142,16 @@ export interface Lease extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Lease';
-  primaryKeyApiName: 'leaseId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Lease.ObjectSet;
     props: Lease.Props;
     linksType: Lease.Links;
     strictProps: Lease.StrictProps;
-    requiredProps: 'leaseId';
+    requiredProps: 'entityId';
     apiName: 'Lease';
-    description: 'A time-bounded lease granting a runner exclusive access to execute a specific run request.';
+    description: 'A time-bounded resource grant allowing a runner to execute a job, renewable and revocable by the coordinator.';
     displayName: 'Lease';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface Lease extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      runners: $ObjectMetadata.Link<Runner, true>;
+      holderRunner: $ObjectMetadata.Link<Runner, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'leaseId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,6 +190,12 @@ export interface Lease extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +217,9 @@ export interface Lease extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRenewable'
+       *   display name: 'IsActive'
        */
-      isRenewable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +229,21 @@ export interface Lease extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LeaseId'
+       *   display name: 'OntologyVerificationState'
        */
-      leaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunnerId'
+       *   display name: 'RenewedCount'
        */
-      runnerId: $PropertyDef<'string', 'nullable', 'single'>;
+      renewedCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunRequestId'
+       *   display name: 'RepositoryAnchorId'
        */
-      runRequestId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface Lease extends $ObjectTypeDefinition {
     };
     rid: 'ri.Lease';
     status: 'ACTIVE';
-    titleProperty: 'leaseId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const Lease = {
   type: 'object',
   apiName: 'Lease',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'leaseId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Lease',

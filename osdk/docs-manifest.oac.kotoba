@@ -1,0 +1,102 @@
+; Markdown Documentation OaC Manifest for network-awai/app-tatara
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.distributedcitatara.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-tatara")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 15)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 1536)
+    (:md/sha256 "61d215684c0132d4c027a0b67875bb34fffede304f704b7f83db72245a3ce374"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 2287)
+    (:md/sha256 "d2b93a4792b9da42eb3a7607f62db703966366507f59ebdd149a6f92d6c0fc33"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "apps/tatara/README.md")
+    (:md/role :readme)
+    (:md/bytes 4251)
+    (:md/sha256 "89432b7a8bdef11bc8aaba295fe41670ee9ee3e972a0ca1278086cd0d54bc3cc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/README.md")
+    (:md/role :readme)
+    (:md/bytes 333)
+    (:md/sha256 "24ed16a7a5a85492815979134813a52b7471fb8f4b6e0cc328ddc6d9d2c177ac"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/fleet-ci-20261118.md")
+    (:md/role :doc)
+    (:md/bytes 15076)
+    (:md/sha256 "abb6b007bc35698aa1470deb207691f9fd3cb48d2c39f74f0f91af46a6025655"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/runner-network-isolation-test-20261125.md")
+    (:md/role :doc)
+    (:md/bytes 8903)
+    (:md/sha256 "0e27554383bd3912df38aad779a427d4fdbcaace2263aa245739fabb64f6c105"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "packages/provider-awai-device/README.md")
+    (:md/role :readme)
+    (:md/bytes 107)
+    (:md/sha256 "4183f00090473292d362b42741aa4bf0cfd9eeee25b9f6a1545c9c2416cfd4c4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "packages/provider-murakumo/README.md")
+    (:md/role :readme)
+    (:md/bytes 104)
+    (:md/sha256 "06975892dec2b1980df0ce070e960ceeb98ae4027e62578fb90f99c838c28049"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "packages/tatara-coordinator/README.md")
+    (:md/role :readme)
+    (:md/bytes 9937)
+    (:md/sha256 "51666eef1db6ae47cd4b9a3710f15800a03223c187c93c1ff3ee796d7fdcefe5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "packages/tatara-coordinator/deploy/vke/minter-runbook.md")
+    (:md/role :doc)
+    (:md/bytes 4000)
+    (:md/sha256 "338369924378889e5c5e88a246536313b131df8680d469796882129f6d1146cf"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "packages/tatara-core/README.md")
+    (:md/role :readme)
+    (:md/bytes 5255)
+    (:md/sha256 "ed68e925edb3e32496ad116e7873b23f3f643c27a922c984723db21455b32a9c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "packages/tatara-runner/README.md")
+    (:md/role :readme)
+    (:md/bytes 3394)
+    (:md/sha256 "5764bbee6ab6ab23cf1290cc61f0928ef0c70f5ca4d0f1358ce4a641d194457f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "packages/tatara-runner/deploy/cljs/README.md")
+    (:md/role :readme)
+    (:md/bytes 1444)
+    (:md/sha256 "47faed505a27d610bfe4fb2a5ec202d99397307f653335a76b79e8092cafc4de"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "packages/tatara-runner/deploy/vke/README.md")
+    (:md/role :readme)
+    (:md/bytes 7281)
+    (:md/sha256 "f07c7ecf4fa9f08606206e79864fe530af02f5690287d6bc366099a6fa646395"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "packages/tatara-runner/deploy/vke/android/README.md")
+    (:md/role :readme)
+    (:md/bytes 3995)
+    (:md/sha256 "94672ac1a84386bcd59d63a7cc26f83cb29ea7cddb0acbeaa06a6ff531bfd663"))
+
+)

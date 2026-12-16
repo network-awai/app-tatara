@@ -2,7 +2,7 @@
   "actionTypes": {
     "dispatch-run-request": {
       "apiName": "dispatch-run-request",
-      "description": "Dispatch a run request to available runners via the coordinator, assigning leases and incrementing CAS version.",
+      "description": "Dispatch a new run request to the coordinator for scheduling across available runners.",
       "displayName": "Dispatch Run Request",
       "operations": [
         {
@@ -11,22 +11,22 @@
         }
       ],
       "parameters": {
-        "canonicalHash": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CanonicalHash",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "coordinatorId": {
+        "commitSha": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CoordinatorId",
-          "required": false,
+          "displayName": "CommitSha",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -44,6 +44,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -109,21 +118,30 @@
             }
           }
         },
-        "pipelineEdnPath": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PipelineEdnPath",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pipelineId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PipelineId",
           "required": true,
           "typeClasses": []
         },
-        "quorumThreshold": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "QuorumThreshold",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -134,24 +152,6 @@
           "description": "",
           "displayName": "RequestedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "runRequestId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RunRequestId",
-          "required": true,
-          "typeClasses": []
-        },
-        "runnerCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RunnerCount",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -178,7 +178,7 @@
     },
     "register-provider": {
       "apiName": "register-provider",
-      "description": "Register a new provider (Murakumo or Awai Device) into the coordinator's provider registry.",
+      "description": "Register a new source provider with the coordinator, enabling pipeline and artifact ingestion.",
       "displayName": "Register Provider",
       "operations": [
         {
@@ -187,6 +187,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -202,6 +211,24 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "endpointUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EndpointUrl",
+          "required": false,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -276,13 +303,13 @@
           "required": true,
           "typeClasses": []
         },
-        "providerId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProviderId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "providerName": {
@@ -294,21 +321,21 @@
           "required": true,
           "typeClasses": []
         },
-        "providerVersion": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProviderVersion",
-          "required": true,
-          "typeClasses": []
-        },
         "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "RegisteredAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +363,7 @@
     },
     "renew-lease": {
       "apiName": "renew-lease",
-      "description": "Extend the expiry timestamp of an active lease held by a runner, subject to CAS version check.",
+      "description": "Extend the expiration time of an active lease held by a runner.",
       "displayName": "Renew Lease",
       "operations": [
         {
@@ -345,6 +372,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -360,6 +396,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -396,7 +441,7 @@
           },
           "description": "",
           "displayName": "ExpiresAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -434,12 +479,12 @@
             }
           }
         },
-        "isRenewable": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsRenewable",
+          "displayName": "IsActive",
           "required": false,
           "typeClasses": []
         },
@@ -452,31 +497,31 @@
           "required": true,
           "typeClasses": []
         },
-        "leaseId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LeaseId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "renewedCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RenewedCount",
           "required": true,
           "typeClasses": []
         },
-        "runRequestId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RunRequestId",
-          "required": true,
-          "typeClasses": []
-        },
-        "runnerId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RunnerId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +548,7 @@
     },
     "revoke-runner-lease": {
       "apiName": "revoke-runner-lease",
-      "description": "Revoke an active lease from a runner, typically due to heartbeat timeout or manual intervention.",
+      "description": "Immediately revoke an active lease, terminating the runner's execution grant.",
       "displayName": "Revoke Runner Lease",
       "operations": [
         {
@@ -512,6 +557,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -527,6 +581,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -563,7 +626,7 @@
           },
           "description": "",
           "displayName": "ExpiresAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -601,12 +664,12 @@
             }
           }
         },
-        "isRenewable": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsRenewable",
+          "displayName": "IsActive",
           "required": false,
           "typeClasses": []
         },
@@ -619,31 +682,31 @@
           "required": true,
           "typeClasses": []
         },
-        "leaseId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LeaseId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "renewedCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RenewedCount",
           "required": true,
           "typeClasses": []
         },
-        "runRequestId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RunRequestId",
-          "required": true,
-          "typeClasses": []
-        },
-        "runnerId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RunnerId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +733,7 @@
     },
     "submit-verdict": {
       "apiName": "submit-verdict",
-      "description": "Accept a signed verdict from a runner, validate the signature, and check quorum threshold for finalization.",
+      "description": "Submit a cryptographically signed verdict from a runner for a completed pipeline execution.",
       "displayName": "Submit Verdict",
       "operations": [
         {
@@ -679,6 +742,24 @@
         }
       ],
       "parameters": {
+        "artifactDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -694,6 +775,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -759,6 +849,24 @@
             }
           }
         },
+        "isQuorumReached": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsQuorumReached",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "outcome": {
           "dataType": {
             "type": "string"
@@ -768,49 +876,31 @@
           "required": true,
           "typeClasses": []
         },
-        "runRequestId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RunRequestId",
-          "required": true,
-          "typeClasses": []
-        },
-        "runnerDid": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RunnerDid",
-          "required": true,
-          "typeClasses": []
-        },
-        "runnerId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RunnerId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "signatureValid": {
+        "signature": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SignatureValid",
-          "required": false,
+          "displayName": "Signature",
+          "required": true,
           "typeClasses": []
         },
-        "signedAt": {
+        "submittedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "SignedAt",
-          "required": false,
+          "displayName": "SubmittedAt",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -830,15 +920,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verdictId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VerdictId",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.submit-verdict",
@@ -847,117 +928,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-tatara under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "Coordinator": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,11 +1039,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "runRequests",
+          "apiName": "dispatchedRequests",
           "cardinality": "MANY",
-          "displayName": "runRequests",
-          "linkTypeRid": "ri.Coordinator.coordinator-dispatches-run-request.RunRequest",
+          "displayName": "dispatchedRequests",
+          "linkTypeRid": "ri.Coordinator.coordinator-dispatches-request.RunRequest",
           "objectTypeApiName": "RunRequest",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "receivingCoordinator",
+          "cardinality": "ONE",
+          "displayName": "receivingCoordinator",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Provider.provider-supplies-to-coordinator.Coordinator",
+          "objectTypeApiName": "Provider",
           "status": "ACTIVE"
         }
       ],
@@ -978,7 +1060,7 @@
         "aliases": [],
         "apiName": "Coordinator",
         "datasources": [],
-        "description": "The broker service that manages outbox, CAS, HTTP API, and dispatches run requests to runners.",
+        "description": "The central broker service that dispatches run requests, manages leases, and aggregates verdicts into quorum decisions.",
         "displayName": "Coordinator",
         "icon": {
           "color": "#2D72D2",
@@ -986,26 +1068,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "coordinatorId",
+        "primaryKey": "entityId",
         "properties": {
-          "casVersion": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CasVersion",
-            "rid": "ri.Coordinator.casVersion",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Coordinator.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "coordinatorId": {
+          "casVersion": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "CoordinatorId",
-            "rid": "ri.Coordinator.coordinatorId",
+            "displayName": "CasVersion",
+            "rid": "ri.Coordinator.casVersion",
             "status": {
               "type": "active"
             },
@@ -1036,12 +1118,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "endpointUrl": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EndpointUrl",
-            "rid": "ri.Coordinator.endpointUrl",
+            "displayName": "EntityId",
+            "rid": "ri.Coordinator.entityId",
             "status": {
               "type": "active"
             },
@@ -1084,12 +1166,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Coordinator.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "outboxDepth": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "OutboxDepth",
             "rid": "ri.Coordinator.outboxDepth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Coordinator.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1135,14 +1241,14 @@
         },
         "rid": "ri.Coordinator",
         "status": "ACTIVE",
-        "titleProperty": "coordinatorId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "Lease": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1151,10 +1257,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "runners",
-          "cardinality": "MANY",
-          "displayName": "runners",
-          "linkTypeRid": "ri.Lease.lease-grants-runner-access.Runner",
+          "apiName": "holderRunner",
+          "cardinality": "ONE",
+          "displayName": "holderRunner",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Runner.runner-holds-lease.Lease",
           "objectTypeApiName": "Runner",
           "status": "ACTIVE"
         }
@@ -1163,7 +1270,7 @@
         "aliases": [],
         "apiName": "Lease",
         "datasources": [],
-        "description": "A time-bounded lease granting a runner exclusive access to execute a specific run request.",
+        "description": "A time-bounded resource grant allowing a runner to execute a job, renewable and revocable by the coordinator.",
         "displayName": "Lease",
         "icon": {
           "color": "#2D72D2",
@@ -1171,8 +1278,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "leaseId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Lease.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1191,6 +1310,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.Lease.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.Lease.entityId",
             "status": {
               "type": "active"
             },
@@ -1233,12 +1364,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRenewable": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsRenewable",
-            "rid": "ri.Lease.isRenewable",
+            "displayName": "IsActive",
+            "rid": "ri.Lease.isActive",
             "status": {
               "type": "active"
             },
@@ -1257,36 +1388,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "leaseId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LeaseId",
-            "rid": "ri.Lease.leaseId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Lease.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runRequestId": {
+          "renewedCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "RunRequestId",
-            "rid": "ri.Lease.runRequestId",
+            "displayName": "RenewedCount",
+            "rid": "ri.Lease.renewedCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runnerId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RunnerId",
-            "rid": "ri.Lease.runnerId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Lease.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1320,14 +1451,14 @@
         },
         "rid": "ri.Lease",
         "status": "ACTIVE",
-        "titleProperty": "leaseId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "Provider": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1336,11 +1467,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "runners",
+          "apiName": "suppliedProviders",
           "cardinality": "MANY",
-          "displayName": "runners",
-          "linkTypeRid": "ri.Provider.provider-supplies-runner.Runner",
-          "objectTypeApiName": "Runner",
+          "displayName": "suppliedProviders",
+          "linkTypeRid": "ri.Provider.provider-supplies-to-coordinator.Coordinator",
+          "objectTypeApiName": "Coordinator",
           "status": "ACTIVE"
         }
       ],
@@ -1348,7 +1479,7 @@
         "aliases": [],
         "apiName": "Provider",
         "datasources": [],
-        "description": "A pluggable provider implementation (e.g., Murakumo or Awai Device) that supplies runner capabilities and artifacts.",
+        "description": "A pluggable source provider (e.g., Murakumo, Awai Device) that supplies pipeline definitions and artifacts to the coordinator.",
         "displayName": "Provider",
         "icon": {
           "color": "#2D72D2",
@@ -1356,8 +1487,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "providerId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Provider.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1376,6 +1519,30 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.Provider.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "endpointUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EndpointUrl",
+            "rid": "ri.Provider.endpointUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.Provider.entityId",
             "status": {
               "type": "active"
             },
@@ -1418,12 +1585,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "providerId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProviderId",
-            "rid": "ri.Provider.providerId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Provider.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1442,24 +1609,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "providerVersion": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ProviderVersion",
-            "rid": "ri.Provider.providerVersion",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "RegisteredAt",
             "rid": "ri.Provider.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Provider.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1493,14 +1660,14 @@
         },
         "rid": "ri.Provider",
         "status": "ACTIVE",
-        "titleProperty": "providerId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "RunRequest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1509,20 +1676,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "verdicts",
+          "apiName": "assignedRunners",
           "cardinality": "MANY",
-          "displayName": "verdicts",
-          "linkTypeRid": "ri.RunRequest.run-request-has-verdict.Verdict",
-          "objectTypeApiName": "Verdict",
+          "displayName": "assignedRunners",
+          "linkTypeRid": "ri.RunRequest.run-request-assigned-to-runner.Runner",
+          "objectTypeApiName": "Runner",
           "status": "ACTIVE"
         },
         {
-          "apiName": "coordinator",
+          "apiName": "dispatchingCoordinator",
           "cardinality": "ONE",
-          "displayName": "coordinator",
-          "foreignKeyPropertyApiName": "coordinatorId",
-          "linkTypeRid": "ri.Coordinator.coordinator-dispatches-run-request.RunRequest",
+          "displayName": "dispatchingCoordinator",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Coordinator.coordinator-dispatches-request.RunRequest",
           "objectTypeApiName": "Coordinator",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.distributed-ci-tatara-to-repository-anchor.RunRequest",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.distributed-ci-tatara-to-canonical-parent.RunRequest",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1530,7 +1715,7 @@
         "aliases": [],
         "apiName": "RunRequest",
         "datasources": [],
-        "description": "A request to execute a CI/CD pipeline job, identified by a canonical hash and dispatched to multiple runners.",
+        "description": "A request to execute a CI/CD pipeline job, dispatched to available runners via the coordinator.",
         "displayName": "Run Request",
         "icon": {
           "color": "#2D72D2",
@@ -1538,26 +1723,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "runRequestId",
+        "primaryKey": "entityId",
         "properties": {
-          "canonicalHash": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CanonicalHash",
-            "rid": "ri.RunRequest.canonicalHash",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RunRequest.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "coordinatorId": {
+          "commitSha": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CoordinatorId",
-            "rid": "ri.RunRequest.coordinatorId",
+            "displayName": "CommitSha",
+            "rid": "ri.RunRequest.commitSha",
             "status": {
               "type": "active"
             },
@@ -1588,6 +1773,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.RunRequest.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1612,24 +1809,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pipelineEdnPath": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PipelineEdnPath",
-            "rid": "ri.RunRequest.pipelineEdnPath",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RunRequest.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "quorumThreshold": {
+          "pipelineId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "QuorumThreshold",
-            "rid": "ri.RunRequest.quorumThreshold",
+            "displayName": "PipelineId",
+            "rid": "ri.RunRequest.pipelineId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RunRequest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1642,30 +1851,6 @@
             },
             "displayName": "RequestedAt",
             "rid": "ri.RunRequest.requestedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "runRequestId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RunRequestId",
-            "rid": "ri.RunRequest.runRequestId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "runnerCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RunnerCount",
-            "rid": "ri.RunRequest.runnerCount",
             "status": {
               "type": "active"
             },
@@ -1699,14 +1884,14 @@
         },
         "rid": "ri.RunRequest",
         "status": "ACTIVE",
-        "titleProperty": "runRequestId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "Runner": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1715,29 +1900,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "verdicts",
+          "apiName": "assignedRequests",
+          "cardinality": "ONE",
+          "displayName": "assignedRequests",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RunRequest.run-request-assigned-to-runner.Runner",
+          "objectTypeApiName": "RunRequest",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "heldLeases",
           "cardinality": "MANY",
-          "displayName": "verdicts",
-          "linkTypeRid": "ri.Runner.runner-executed-verdict.Verdict",
-          "objectTypeApiName": "Verdict",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "provider",
-          "cardinality": "ONE",
-          "displayName": "provider",
-          "foreignKeyPropertyApiName": "providerId",
-          "linkTypeRid": "ri.Provider.provider-supplies-runner.Runner",
-          "objectTypeApiName": "Provider",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "lease",
-          "cardinality": "ONE",
-          "displayName": "lease",
-          "foreignKeyPropertyApiName": "leaseId",
-          "linkTypeRid": "ri.Lease.lease-grants-runner-access.Runner",
+          "displayName": "heldLeases",
+          "linkTypeRid": "ri.Runner.runner-holds-lease.Lease",
           "objectTypeApiName": "Lease",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "submittedVerdicts",
+          "cardinality": "MANY",
+          "displayName": "submittedVerdicts",
+          "linkTypeRid": "ri.Runner.runner-submitted-verdict.Verdict",
+          "objectTypeApiName": "Verdict",
           "status": "ACTIVE"
         }
       ],
@@ -1745,7 +1929,7 @@
         "aliases": [],
         "apiName": "Runner",
         "datasources": [],
-        "description": "A T2 runner (Linux VM or device) that fetches snapshots, executes pipelines, and submits verdicts.",
+        "description": "A compute node (T2 Linux VM, Tauri device, or Android emulator) that executes pipeline jobs under a valid lease.",
         "displayName": "Runner",
         "icon": {
           "color": "#2D72D2",
@@ -1753,8 +1937,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "runnerId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Runner.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capacityScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CapacityScore",
+            "rid": "ri.Runner.capacityScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1773,6 +1981,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.Runner.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.Runner.entityId",
             "status": {
               "type": "active"
             },
@@ -1827,36 +2047,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "leaseExpiry": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LeaseExpiry",
-            "rid": "ri.Runner.leaseExpiry",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Runner.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "leaseId": {
+          "platform": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LeaseId",
-            "rid": "ri.Runner.leaseId",
+            "displayName": "Platform",
+            "rid": "ri.Runner.platform",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "providerId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProviderId",
-            "rid": "ri.Runner.providerId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Runner.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1869,30 +2089,6 @@
             },
             "displayName": "RunnerDid",
             "rid": "ri.Runner.runnerDid",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "runnerId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RunnerId",
-            "rid": "ri.Runner.runnerId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "runnerType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RunnerType",
-            "rid": "ri.Runner.runnerType",
             "status": {
               "type": "active"
             },
@@ -1926,14 +2122,14 @@
         },
         "rid": "ri.Runner",
         "status": "ACTIVE",
-        "titleProperty": "runnerId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "Verdict": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1942,20 +2138,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "runRequest",
+          "apiName": "submittingRunner",
           "cardinality": "ONE",
-          "displayName": "runRequest",
-          "foreignKeyPropertyApiName": "runRequestId",
-          "linkTypeRid": "ri.RunRequest.run-request-has-verdict.Verdict",
-          "objectTypeApiName": "RunRequest",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "runner",
-          "cardinality": "ONE",
-          "displayName": "runner",
-          "foreignKeyPropertyApiName": "runnerId",
-          "linkTypeRid": "ri.Runner.runner-executed-verdict.Verdict",
+          "displayName": "submittingRunner",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Runner.runner-submitted-verdict.Verdict",
           "objectTypeApiName": "Runner",
           "status": "ACTIVE"
         }
@@ -1964,7 +2151,7 @@
         "aliases": [],
         "apiName": "Verdict",
         "datasources": [],
-        "description": "A signed verdict produced by a runner after pipeline execution, contributing to the quorum decision.",
+        "description": "A cryptographically signed result from a runner, contributing to the quorum that determines pipeline outcome.",
         "displayName": "Verdict",
         "icon": {
           "color": "#2D72D2",
@@ -1972,8 +2159,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "verdictId",
+        "primaryKey": "entityId",
         "properties": {
+          "artifactDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactDigest",
+            "rid": "ri.Verdict.artifactDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Verdict.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1992,6 +2203,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.Verdict.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.Verdict.entityId",
             "status": {
               "type": "active"
             },
@@ -2022,6 +2245,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isQuorumReached": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsQuorumReached",
+            "rid": "ri.Verdict.isQuorumReached",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Verdict.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "outcome": {
             "dataType": {
               "type": "string"
@@ -2034,60 +2281,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runRequestId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RunRequestId",
-            "rid": "ri.Verdict.runRequestId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Verdict.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runnerDid": {
+          "signature": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RunnerDid",
-            "rid": "ri.Verdict.runnerDid",
+            "displayName": "Signature",
+            "rid": "ri.Verdict.signature",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runnerId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RunnerId",
-            "rid": "ri.Verdict.runnerId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "signatureValid": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "SignatureValid",
-            "rid": "ri.Verdict.signatureValid",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "signedAt": {
+          "submittedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "SignedAt",
-            "rid": "ri.Verdict.signedAt",
+            "displayName": "SubmittedAt",
+            "rid": "ri.Verdict.submittedAt",
             "status": {
               "type": "active"
             },
@@ -2117,13 +2340,70 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verdictId": {
+          }
+        },
+        "rid": "ri.Verdict",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "distributedCiTataraGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "distributedCiTataraGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.distributed-ci-tatara-to-repository-anchor.RunRequest",
+          "objectTypeApiName": "RunRequest",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VerdictId",
-            "rid": "ri.Verdict.verdictId",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -2131,59 +2411,112 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.Verdict",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "verdictId"
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "distributedCiTataraDomainItems",
+          "cardinality": "MANY",
+          "displayName": "distributedCiTataraDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.distributed-ci-tatara-to-canonical-parent.RunRequest",
+          "objectTypeApiName": "RunRequest",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppTatara",
-    "description": "Ontology for the Tatara distributed CI/CD system where multiple runners execute the same job and a signed verdict quorum determines results, coordinated via a broker with CAS, outbox, and capability-b",
+    "description": "Ontology for a distributed CI/CD system where multiple runners execute the same job and a signed verdict quorum determines results, coordinated by a broker with lease-based resource management.",
     "displayName": "Tatara Distributed CI/CD Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-tatara-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

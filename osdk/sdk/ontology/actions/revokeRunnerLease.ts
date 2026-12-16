@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace revokeRunnerLease {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,6 +29,12 @@ export namespace revokeRunnerLease {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -32,7 +44,7 @@ export namespace revokeRunnerLease {
     expiresAt: {
       displayName: 'ExpiresAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     governanceStatus: {
@@ -41,8 +53,8 @@ export namespace revokeRunnerLease {
       nullable: false;
       type: 'string';
     };
-    isRenewable: {
-      displayName: 'IsRenewable';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -53,22 +65,22 @@ export namespace revokeRunnerLease {
       nullable: false;
       type: 'timestamp';
     };
-    leaseId: {
-      displayName: 'LeaseId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    runnerId: {
-      displayName: 'RunnerId';
+    renewedCount: {
+      displayName: 'RenewedCount';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    runRequestId: {
-      displayName: 'RunRequestId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,28 +98,32 @@ export namespace revokeRunnerLease {
   };
 
   /**
-   * Revoke an active lease from a runner, typically due to heartbeat timeout or manual intervention.
+   * Immediately revoke an active lease, terminating the runner's execution grant.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expiresAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly expiresAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isRenewable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly issuedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly leaseId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly runnerId: ActionParam.PrimitiveType<'string'>;
+    readonly renewedCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly runRequestId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace revokeRunnerLease {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Revoke an active lease from a runner, typically due to heartbeat timeout or manual intervention.
+     * Immediately revoke an active lease, terminating the runner's execution grant.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: revokeRunnerLease.Params,
@@ -132,29 +148,31 @@ export namespace revokeRunnerLease {
 }
 
 /**
- * Revoke an active lease from a runner, typically due to heartbeat timeout or manual intervention.
+ * Immediately revoke an active lease, terminating the runner's execution grant.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [expiresAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} expiresAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isRenewable]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"timestamp">} issuedAt
- * @param {ActionParam.PrimitiveType<"string">} leaseId
- * @param {ActionParam.PrimitiveType<"string">} runnerId
- * @param {ActionParam.PrimitiveType<"string">} runRequestId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} renewedCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface revokeRunnerLease extends ActionDefinition<revokeRunnerLease.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'revokeRunnerLease';
-    description: 'Revoke an active lease from a runner, typically due to heartbeat timeout or manual intervention.';
+    description: "Immediately revoke an active lease, terminating the runner's execution grant.";
     displayName: 'Revoke Runner Lease';
     modifiedEntities: {
       Lease: {

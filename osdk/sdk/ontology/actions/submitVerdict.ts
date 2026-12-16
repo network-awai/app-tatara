@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitVerdict {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    artifactDigest: {
+      displayName: 'ArtifactDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +34,12 @@ export namespace submitVerdict {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,40 +53,40 @@ export namespace submitVerdict {
       nullable: false;
       type: 'string';
     };
+    isQuorumReached: {
+      displayName: 'IsQuorumReached';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     outcome: {
       displayName: 'Outcome';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    runnerDid: {
-      displayName: 'RunnerDid';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    signature: {
+      displayName: 'Signature';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    runnerId: {
-      displayName: 'RunnerId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    runRequestId: {
-      displayName: 'RunRequestId';
+    submittedAt: {
+      displayName: 'SubmittedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    signatureValid: {
-      displayName: 'SignatureValid';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    signedAt: {
-      displayName: 'SignedAt';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
     updatedAt: {
@@ -83,49 +101,47 @@ export namespace submitVerdict {
       nullable: false;
       type: 'string';
     };
-    verdictId: {
-      displayName: 'VerdictId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Accept a signed verdict from a runner, validate the signature, and check quorum threshold for finalization.
+   * Submit a cryptographically signed verdict from a runner for a completed pipeline execution.
    */
   export interface Params {
+    readonly artifactDigest?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isQuorumReached?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly outcome: ActionParam.PrimitiveType<'string'>;
 
-    readonly runnerDid: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly runnerId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly signature: ActionParam.PrimitiveType<'string'>;
 
-    readonly runRequestId: ActionParam.PrimitiveType<'string'>;
-
-    readonly signatureValid?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly signedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly submittedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verdictId: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Accept a signed verdict from a runner, validate the signature, and check quorum threshold for finalization.
+     * Submit a cryptographically signed verdict from a runner for a completed pipeline execution.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitVerdict.Params,
@@ -140,30 +156,32 @@ export namespace submitVerdict {
 }
 
 /**
- * Accept a signed verdict from a runner, validate the signature, and check quorum threshold for finalization.
+ * Submit a cryptographically signed verdict from a runner for a completed pipeline execution.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [artifactDigest]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isQuorumReached]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} outcome
- * @param {ActionParam.PrimitiveType<"string">} runnerDid
- * @param {ActionParam.PrimitiveType<"string">} [runnerId]
- * @param {ActionParam.PrimitiveType<"string">} runRequestId
- * @param {ActionParam.PrimitiveType<"boolean">} [signatureValid]
- * @param {ActionParam.PrimitiveType<"timestamp">} [signedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} signature
+ * @param {ActionParam.PrimitiveType<"timestamp">} submittedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} verdictId
  */
 export interface submitVerdict extends ActionDefinition<submitVerdict.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitVerdict';
-    description: 'Accept a signed verdict from a runner, validate the signature, and check quorum threshold for finalization.';
+    description: 'Submit a cryptographically signed verdict from a runner for a completed pipeline execution.';
     displayName: 'Submit Verdict';
     modifiedEntities: {
       Verdict: {

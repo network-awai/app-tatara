@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchRunRequest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    canonicalHash: {
-      displayName: 'CanonicalHash';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    coordinatorId: {
-      displayName: 'CoordinatorId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    commitSha: {
+      displayName: 'CommitSha';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -35,6 +35,12 @@ export namespace dispatchRunRequest {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,35 +53,29 @@ export namespace dispatchRunRequest {
       nullable: false;
       type: 'string';
     };
-    pipelineEdnPath: {
-      displayName: 'PipelineEdnPath';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pipelineId: {
+      displayName: 'PipelineId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    quorumThreshold: {
-      displayName: 'QuorumThreshold';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     requestedAt: {
       displayName: 'RequestedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    runnerCount: {
-      displayName: 'RunnerCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    runRequestId: {
-      displayName: 'RunRequestId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +92,30 @@ export namespace dispatchRunRequest {
   };
 
   /**
-   * Dispatch a run request to available runners via the coordinator, assigning leases and incrementing CAS version.
+   * Dispatch a new run request to the coordinator for scheduling across available runners.
    */
   export interface Params {
-    readonly canonicalHash: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly coordinatorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly commitSha: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly pipelineEdnPath: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly quorumThreshold?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly pipelineId: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly requestedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly runnerCount?: ActionParam.PrimitiveType<'integer'> | null;
-
-    readonly runRequestId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +125,7 @@ export namespace dispatchRunRequest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Dispatch a run request to available runners via the coordinator, assigning leases and incrementing CAS version.
+     * Dispatch a new run request to the coordinator for scheduling across available runners.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchRunRequest.Params,
@@ -140,30 +140,30 @@ export namespace dispatchRunRequest {
 }
 
 /**
- * Dispatch a run request to available runners via the coordinator, assigning leases and incrementing CAS version.
+ * Dispatch a new run request to the coordinator for scheduling across available runners.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} canonicalHash
- * @param {ActionParam.PrimitiveType<"string">} [coordinatorId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} commitSha
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} pipelineEdnPath
- * @param {ActionParam.PrimitiveType<"integer">} [quorumThreshold]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} pipelineId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} requestedAt
- * @param {ActionParam.PrimitiveType<"integer">} [runnerCount]
- * @param {ActionParam.PrimitiveType<"string">} runRequestId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface dispatchRunRequest extends ActionDefinition<dispatchRunRequest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchRunRequest';
-    description: 'Dispatch a run request to available runners via the coordinator, assigning leases and incrementing CAS version.';
+    description: 'Dispatch a new run request to the coordinator for scheduling across available runners.';
     displayName: 'Dispatch Run Request';
     modifiedEntities: {
       RunRequest: {
