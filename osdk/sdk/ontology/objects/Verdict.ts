@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RunRequest } from './RunRequest.js';
 import type { Runner } from './Runner.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,26 +17,39 @@ import type {
 
 export namespace Verdict {
   export type PropertyKeys =
+    | 'artifactDigest'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isQuorumReached'
+    | 'ontologyVerificationState'
     | 'outcome'
-    | 'runnerDid'
-    | 'runnerId'
-    | 'runRequestId'
-    | 'signatureValid'
-    | 'signedAt'
+    | 'repositoryAnchorId'
+    | 'signature'
+    | 'submittedAt'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verdictId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly runner: $SingleLinkAccessor<Runner>;
-    readonly runRequest: $SingleLinkAccessor<RunRequest>;
+    readonly submittingRunner: $SingleLinkAccessor<Runner>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ArtifactDigest'
+     */
+    readonly artifactDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,6 +65,12 @@ export namespace Verdict {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -65,39 +83,39 @@ export namespace Verdict {
     /**
      *   property status: active
      *
+     *   display name: 'IsQuorumReached'
+     */
+    readonly isQuorumReached: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Outcome'
      */
     readonly outcome: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunnerDid'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runnerDid: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunnerId'
+     *   display name: 'Signature'
      */
-    readonly runnerId: $PropType['string'] | undefined;
+    readonly signature: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunRequestId'
+     *   display name: 'SubmittedAt'
      */
-    readonly runRequestId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SignatureValid'
-     */
-    readonly signatureValid: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SignedAt'
-     */
-    readonly signedAt: $PropType['timestamp'] | undefined;
+    readonly submittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -110,12 +128,6 @@ export namespace Verdict {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerdictId'
-     */
-    readonly verdictId: $PropType['string'];
   }
   export type StrictProps = Props;
 
@@ -137,16 +149,16 @@ export interface Verdict extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Verdict';
-  primaryKeyApiName: 'verdictId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Verdict.ObjectSet;
     props: Verdict.Props;
     linksType: Verdict.Links;
     strictProps: Verdict.StrictProps;
-    requiredProps: 'verdictId';
+    requiredProps: 'entityId';
     apiName: 'Verdict';
-    description: 'A signed verdict produced by a runner after pipeline execution, contributing to the quorum decision.';
+    description: 'A cryptographically signed result from a runner, contributing to the quorum that determines pipeline outcome.';
     displayName: 'Verdict';
     icon: {
       type: 'blueprint';
@@ -155,19 +167,30 @@ export interface Verdict extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      runner: $ObjectMetadata.Link<Runner, false>;
-      runRequest: $ObjectMetadata.Link<RunRequest, false>;
+      submittingRunner: $ObjectMetadata.Link<Runner, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'verdictId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArtifactDigest'
+       */
+      artifactDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,6 +206,12 @@ export interface Verdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -195,39 +224,39 @@ export interface Verdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsQuorumReached'
+       */
+      isQuorumReached: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Outcome'
        */
       outcome: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunnerDid'
+       *   display name: 'RepositoryAnchorId'
        */
-      runnerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunnerId'
+       *   display name: 'Signature'
        */
-      runnerId: $PropertyDef<'string', 'nullable', 'single'>;
+      signature: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunRequestId'
+       *   display name: 'SubmittedAt'
        */
-      runRequestId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SignatureValid'
-       */
-      signatureValid: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SignedAt'
-       */
-      signedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,16 +269,10 @@ export interface Verdict extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerdictId'
-       */
-      verdictId: $PropertyDef<'string', 'non-nullable', 'single'>;
     };
     rid: 'ri.Verdict';
     status: 'ACTIVE';
-    titleProperty: 'verdictId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +282,7 @@ export const Verdict = {
   type: 'object',
   apiName: 'Verdict',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'verdictId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Verdict',

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Runner } from './Runner.js';
+import type { Coordinator } from './Coordinator.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,32 @@ import type {
 
 export namespace Provider {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'endpointUrl'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'providerId'
+    | 'ontologyVerificationState'
     | 'providerName'
-    | 'providerVersion'
     | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly runners: Runner.ObjectSet;
+    readonly suppliedProviders: Coordinator.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,6 +55,18 @@ export namespace Provider {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EndpointUrl'
+     */
+    readonly endpointUrl: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -67,9 +88,9 @@ export namespace Provider {
     /**
      *   property status: active
      *
-     *   display name: 'ProviderId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly providerId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +100,15 @@ export namespace Provider {
     /**
      *   property status: active
      *
-     *   display name: 'ProviderVersion'
-     */
-    readonly providerVersion: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'RegisteredAt'
      */
     readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +142,16 @@ export interface Provider extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Provider';
-  primaryKeyApiName: 'providerId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Provider.ObjectSet;
     props: Provider.Props;
     linksType: Provider.Links;
     strictProps: Provider.StrictProps;
-    requiredProps: 'providerId';
+    requiredProps: 'entityId';
     apiName: 'Provider';
-    description: 'A pluggable provider implementation (e.g., Murakumo or Awai Device) that supplies runner capabilities and artifacts.';
+    description: 'A pluggable source provider (e.g., Murakumo, Awai Device) that supplies pipeline definitions and artifacts to the coordinator.';
     displayName: 'Provider';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface Provider extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      runners: $ObjectMetadata.Link<Runner, true>;
+      suppliedProviders: $ObjectMetadata.Link<Coordinator, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'providerId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,6 +190,18 @@ export interface Provider extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EndpointUrl'
+       */
+      endpointUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +223,9 @@ export interface Provider extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProviderId'
+       *   display name: 'OntologyVerificationState'
        */
-      providerId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +235,15 @@ export interface Provider extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProviderVersion'
-       */
-      providerVersion: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'RegisteredAt'
        */
       registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +259,7 @@ export interface Provider extends $ObjectTypeDefinition {
     };
     rid: 'ri.Provider';
     status: 'ACTIVE';
-    titleProperty: 'providerId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +269,7 @@ export const Provider = {
   type: 'object',
   apiName: 'Provider',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'providerId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Provider',

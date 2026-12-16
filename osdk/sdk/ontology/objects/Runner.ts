@@ -1,9 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Verdict } from './Verdict.js';
-import type { Provider } from './Provider.js';
+import type { RunRequest } from './RunRequest.js';
 import type { Lease } from './Lease.js';
+import type { Verdict } from './Verdict.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,28 +19,41 @@ import type {
 
 export namespace Runner {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'capacityScore'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isOnline'
     | 'lastHeartbeat'
-    | 'leaseExpiry'
-    | 'leaseId'
-    | 'providerId'
+    | 'ontologyVerificationState'
+    | 'platform'
+    | 'repositoryAnchorId'
     | 'runnerDid'
-    | 'runnerId'
-    | 'runnerType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly lease: $SingleLinkAccessor<Lease>;
-    readonly provider: $SingleLinkAccessor<Provider>;
-    readonly verdicts: Verdict.ObjectSet;
+    readonly assignedRequests: $SingleLinkAccessor<RunRequest>;
+    readonly heldLeases: Lease.ObjectSet;
+    readonly submittedVerdicts: Verdict.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapacityScore'
+     */
+    readonly capacityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -53,6 +66,12 @@ export namespace Runner {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,39 +99,27 @@ export namespace Runner {
     /**
      *   property status: active
      *
-     *   display name: 'LeaseExpiry'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly leaseExpiry: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LeaseId'
+     *   display name: 'Platform'
      */
-    readonly leaseId: $PropType['string'] | undefined;
+    readonly platform: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProviderId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly providerId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RunnerDid'
      */
     readonly runnerDid: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RunnerId'
-     */
-    readonly runnerId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'RunnerType'
-     */
-    readonly runnerType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,16 +153,16 @@ export interface Runner extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Runner';
-  primaryKeyApiName: 'runnerId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Runner.ObjectSet;
     props: Runner.Props;
     linksType: Runner.Links;
     strictProps: Runner.StrictProps;
-    requiredProps: 'runnerId';
+    requiredProps: 'entityId';
     apiName: 'Runner';
-    description: 'A T2 runner (Linux VM or device) that fetches snapshots, executes pipelines, and submits verdicts.';
+    description: 'A compute node (T2 Linux VM, Tauri device, or Android emulator) that executes pipeline jobs under a valid lease.';
     displayName: 'Runner';
     icon: {
       type: 'blueprint';
@@ -164,20 +171,32 @@ export interface Runner extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      lease: $ObjectMetadata.Link<Lease, false>;
-      provider: $ObjectMetadata.Link<Provider, false>;
-      verdicts: $ObjectMetadata.Link<Verdict, true>;
+      assignedRequests: $ObjectMetadata.Link<RunRequest, false>;
+      heldLeases: $ObjectMetadata.Link<Lease, true>;
+      submittedVerdicts: $ObjectMetadata.Link<Verdict, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'runnerId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapacityScore'
+       */
+      capacityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,6 +209,12 @@ export interface Runner extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,39 +242,27 @@ export interface Runner extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LeaseExpiry'
+       *   display name: 'OntologyVerificationState'
        */
-      leaseExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LeaseId'
+       *   display name: 'Platform'
        */
-      leaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      platform: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProviderId'
+       *   display name: 'RepositoryAnchorId'
        */
-      providerId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RunnerDid'
        */
       runnerDid: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RunnerId'
-       */
-      runnerId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RunnerType'
-       */
-      runnerType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -265,7 +278,7 @@ export interface Runner extends $ObjectTypeDefinition {
     };
     rid: 'ri.Runner';
     status: 'ACTIVE';
-    titleProperty: 'runnerId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -275,7 +288,7 @@ export const Runner = {
   type: 'object',
   apiName: 'Runner',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'runnerId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Runner',

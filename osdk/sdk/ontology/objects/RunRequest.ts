@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Verdict } from './Verdict.js';
+import type { Runner } from './Runner.js';
 import type { Coordinator } from './Coordinator.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,38 +20,40 @@ import type {
 
 export namespace RunRequest {
   export type PropertyKeys =
-    | 'canonicalHash'
-    | 'coordinatorId'
+    | 'canonicalTargetId'
+    | 'commitSha'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'pipelineEdnPath'
-    | 'quorumThreshold'
+    | 'ontologyVerificationState'
+    | 'pipelineId'
+    | 'repositoryAnchorId'
     | 'requestedAt'
-    | 'runnerCount'
-    | 'runRequestId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coordinator: $SingleLinkAccessor<Coordinator>;
-    readonly verdicts: Verdict.ObjectSet;
+    readonly assignedRunners: Runner.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly dispatchingCoordinator: $SingleLinkAccessor<Coordinator>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CanonicalHash'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly canonicalHash: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CoordinatorId'
+     *   display name: 'CommitSha'
      */
-    readonly coordinatorId: $PropType['string'] | undefined;
+    readonly commitSha: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,6 +69,12 @@ export namespace RunRequest {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,33 +87,27 @@ export namespace RunRequest {
     /**
      *   property status: active
      *
-     *   display name: 'PipelineEdnPath'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pipelineEdnPath: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuorumThreshold'
+     *   display name: 'PipelineId'
      */
-    readonly quorumThreshold: $PropType['integer'] | undefined;
+    readonly pipelineId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RequestedAt'
      */
     readonly requestedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RunnerCount'
-     */
-    readonly runnerCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RunRequestId'
-     */
-    readonly runRequestId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -137,16 +141,16 @@ export interface RunRequest extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'RunRequest';
-  primaryKeyApiName: 'runRequestId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: RunRequest.ObjectSet;
     props: RunRequest.Props;
     linksType: RunRequest.Links;
     strictProps: RunRequest.StrictProps;
-    requiredProps: 'runRequestId';
+    requiredProps: 'entityId';
     apiName: 'RunRequest';
-    description: 'A request to execute a CI/CD pipeline job, identified by a canonical hash and dispatched to multiple runners.';
+    description: 'A request to execute a CI/CD pipeline job, dispatched to available runners via the coordinator.';
     displayName: 'Run Request';
     icon: {
       type: 'blueprint';
@@ -155,31 +159,33 @@ export interface RunRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coordinator: $ObjectMetadata.Link<Coordinator, false>;
-      verdicts: $ObjectMetadata.Link<Verdict, true>;
+      assignedRunners: $ObjectMetadata.Link<Runner, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      dispatchingCoordinator: $ObjectMetadata.Link<Coordinator, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'runRequestId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CanonicalHash'
+       *   display name: 'CanonicalTargetId'
        */
-      canonicalHash: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CoordinatorId'
+       *   display name: 'CommitSha'
        */
-      coordinatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      commitSha: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,6 +201,12 @@ export interface RunRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,33 +219,27 @@ export interface RunRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PipelineEdnPath'
+       *   display name: 'OntologyVerificationState'
        */
-      pipelineEdnPath: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuorumThreshold'
+       *   display name: 'PipelineId'
        */
-      quorumThreshold: $PropertyDef<'integer', 'nullable', 'single'>;
+      pipelineId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RequestedAt'
        */
       requestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RunnerCount'
-       */
-      runnerCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RunRequestId'
-       */
-      runRequestId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +255,7 @@ export interface RunRequest extends $ObjectTypeDefinition {
     };
     rid: 'ri.RunRequest';
     status: 'ACTIVE';
-    titleProperty: 'runRequestId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +265,7 @@ export const RunRequest = {
   type: 'object',
   apiName: 'RunRequest',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'runRequestId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.RunRequest',

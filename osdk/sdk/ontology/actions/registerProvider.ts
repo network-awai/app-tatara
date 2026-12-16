@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerProvider {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,18 @@ export namespace registerProvider {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    endpointUrl: {
+      displayName: 'EndpointUrl';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,10 +59,10 @@ export namespace registerProvider {
       nullable: false;
       type: 'boolean';
     };
-    providerId: {
-      displayName: 'ProviderId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     providerName: {
@@ -53,17 +71,17 @@ export namespace registerProvider {
       nullable: false;
       type: 'string';
     };
-    providerVersion: {
-      displayName: 'ProviderVersion';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     registeredAt: {
       displayName: 'RegisteredAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +98,18 @@ export namespace registerProvider {
   };
 
   /**
-   * Register a new provider (Murakumo or Awai Device) into the coordinator's provider registry.
+   * Register a new source provider with the coordinator, enabling pipeline and artifact ingestion.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly endpointUrl?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -93,13 +117,13 @@ export namespace registerProvider {
 
     readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly providerId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly providerName: ActionParam.PrimitiveType<'string'>;
 
-    readonly providerVersion: ActionParam.PrimitiveType<'string'>;
+    readonly registeredAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace registerProvider {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new provider (Murakumo or Awai Device) into the coordinator's provider registry.
+     * Register a new source provider with the coordinator, enabling pipeline and artifact ingestion.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerProvider.Params,
@@ -124,28 +148,31 @@ export namespace registerProvider {
 }
 
 /**
- * Register a new provider (Murakumo or Awai Device) into the coordinator's provider registry.
+ * Register a new source provider with the coordinator, enabling pipeline and artifact ingestion.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} [endpointUrl]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"string">} providerId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} providerName
- * @param {ActionParam.PrimitiveType<"string">} providerVersion
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registeredAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerProvider extends ActionDefinition<registerProvider.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerProvider';
-    description: "Register a new provider (Murakumo or Awai Device) into the coordinator's provider registry.";
+    description: 'Register a new source provider with the coordinator, enabling pipeline and artifact ingestion.';
     displayName: 'Register Provider';
     modifiedEntities: {
       Provider: {

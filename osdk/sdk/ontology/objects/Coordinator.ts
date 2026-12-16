@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RunRequest } from './RunRequest.js';
+import type { Provider } from './Provider.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +18,39 @@ import type {
 
 export namespace Coordinator {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'casVersion'
-    | 'coordinatorId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'endpointUrl'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isHealthy'
+    | 'ontologyVerificationState'
     | 'outboxDepth'
+    | 'repositoryAnchorId'
     | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly runRequests: RunRequest.ObjectSet;
+    readonly dispatchedRequests: RunRequest.ObjectSet;
+    readonly receivingCoordinator: $SingleLinkAccessor<Provider>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CasVersion'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly casVersion: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CoordinatorId'
+     *   display name: 'CasVersion'
      */
-    readonly coordinatorId: $PropType['string'];
+    readonly casVersion: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +66,9 @@ export namespace Coordinator {
     /**
      *   property status: active
      *
-     *   display name: 'EndpointUrl'
+     *   display name: 'EntityId'
      */
-    readonly endpointUrl: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,9 +90,21 @@ export namespace Coordinator {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OutboxDepth'
      */
     readonly outboxDepth: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +144,16 @@ export interface Coordinator extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Coordinator';
-  primaryKeyApiName: 'coordinatorId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Coordinator.ObjectSet;
     props: Coordinator.Props;
     linksType: Coordinator.Links;
     strictProps: Coordinator.StrictProps;
-    requiredProps: 'coordinatorId';
+    requiredProps: 'entityId';
     apiName: 'Coordinator';
-    description: 'The broker service that manages outbox, CAS, HTTP API, and dispatches run requests to runners.';
+    description: 'The central broker service that dispatches run requests, manages leases, and aggregates verdicts into quorum decisions.';
     displayName: 'Coordinator';
     icon: {
       type: 'blueprint';
@@ -146,30 +162,31 @@ export interface Coordinator extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      runRequests: $ObjectMetadata.Link<RunRequest, true>;
+      dispatchedRequests: $ObjectMetadata.Link<RunRequest, true>;
+      receivingCoordinator: $ObjectMetadata.Link<Provider, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'coordinatorId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CasVersion'
        */
       casVersion: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CoordinatorId'
-       */
-      coordinatorId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +202,9 @@ export interface Coordinator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EndpointUrl'
+       *   display name: 'EntityId'
        */
-      endpointUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +226,21 @@ export interface Coordinator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OutboxDepth'
        */
       outboxDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +262,7 @@ export interface Coordinator extends $ObjectTypeDefinition {
     };
     rid: 'ri.Coordinator';
     status: 'ACTIVE';
-    titleProperty: 'coordinatorId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +272,7 @@ export const Coordinator = {
   type: 'object',
   apiName: 'Coordinator',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'coordinatorId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Coordinator',
