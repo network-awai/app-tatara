@@ -12,14 +12,14 @@
   (instance :gov/DocumentationArtifact :md/doc-1
     (:md/path "AGENTS.md")
     (:md/role :doc)
-    (:md/bytes 1536)
-    (:md/sha256 "61d215684c0132d4c027a0b67875bb34fffede304f704b7f83db72245a3ce374"))
+    (:md/bytes 1820)
+    (:md/sha256 "4c91e0580fa61a32cdabbcc987d70a92d1fcf4c02be24cdea7e3567beef190c9"))
 
   (instance :gov/DocumentationArtifact :md/doc-2
     (:md/path "README.md")
     (:md/role :readme)
-    (:md/bytes 2287)
-    (:md/sha256 "d2b93a4792b9da42eb3a7607f62db703966366507f59ebdd149a6f92d6c0fc33"))
+    (:md/bytes 2246)
+    (:md/sha256 "4514e28bbdae8c9c5626bce15f955e9804a289185611aafa5c3210d4a27b6304"))
 
   (instance :gov/DocumentationArtifact :md/doc-3
     (:md/path "apps/tatara/README.md")
@@ -36,8 +36,8 @@
   (instance :gov/DocumentationArtifact :md/doc-5
     (:md/path "docs/fleet-ci-20261118.md")
     (:md/role :doc)
-    (:md/bytes 15076)
-    (:md/sha256 "abb6b007bc35698aa1470deb207691f9fd3cb48d2c39f74f0f91af46a6025655"))
+    (:md/bytes 15222)
+    (:md/sha256 "77f2056625344ee55867dde1261b9b5c483cd6f18f1b2208e752a2ea48a4daf9"))
 
   (instance :gov/DocumentationArtifact :md/doc-6
     (:md/path "docs/runner-network-isolation-test-20261125.md")
