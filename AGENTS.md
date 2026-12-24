@@ -2,6 +2,8 @@
 
 Follow the workspace AGENTS.md. Design: `docs/fleet-ci-20261118.md` (fleet) and awai-os `docs/otehon/ci-app-20261117.md` (app).
 
+Decision 2026-12-25 (`docs/decisions/awai-3404-runner.md`): Tatara no longer carries CI. The Awai VM plane does. Do not start a coordinator or a runner and do not enrol new hosts; `packages/tatara-core` stays maintained. The fleet section below is the record of how it was operated.
+
 ## Fleet operations (Mac mini × 11)
 
 - The macOS user on every mini is `node`. Reach a mini over the tailnet by IP, through Tailscale's `nc`, with a per-host key alias; this Mac does not resolve MagicDNS names:

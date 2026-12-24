@@ -2,7 +2,9 @@
 
 Awai の分散 CI/CD アプリ。GitHub Actions に依存せず、複数の runner が同じ job を実行し、署名付き verdict の quorum で結果を確定する。Murakumo から独立したアプリで、Murakumo は差し替え可能な provider の一つ。
 
-> **状態: 設計のみ。実装はまだない。** 構成は提案で、各 package は空の骨組み。
+> **状態（2026-12-25）: CI としては続けない。** 所有組織の CI は Awai VM の上で動く（awai-os の `awai-repo-ci.mts`、AWAI-4465）。
+> 残すのは、署名つきの判定を突き合わせる `packages/tatara-core` だけ。coordinator、runner、端末アプリのコードは記録として置く。
+> 決定と理由: [docs/decisions/awai-3404-runner.md](docs/decisions/awai-3404-runner.md)
 
 ## 正本
 
@@ -26,7 +28,3 @@ Awai の分散 CI/CD アプリ。GitHub Actions に依存せず、複数の runn
 - アプリの origin は静的配信のみ。リクエスト時のアプリ処理は持たない。
 - 外部サービスへの操作は、操作ごとの新しい承認の後だけ行う。共有 runtime `kotoba.app.client-runtime.v1` を使い、承認ロジックを複製しない。
 - 端末の無人 runner と同意契約の関係は未決(設計書 6.3、Q2)。決定までは実装しない。
-
-## 次の作業(設計書 Phase P0)
-
-`tatara-core` は P0 実装済み(packages/tatara-core/README.md)。次は P1(読み取り専用 viewer)。以下は P0 の受入だった内容。同一 DID 2 件で quorum 不成立、割れた verdict はハードエラー、CAS 欠落で完了拒否、ほか ADR-0001 の失敗モード各 1 ケース以上。
